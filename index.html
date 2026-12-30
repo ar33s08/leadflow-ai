@@ -154,8 +154,9 @@
     min-height: 190px;
   }
   .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .price-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
   .price-card.selected { border-color: var(--primary); box-shadow: rgba(83,58,253,.16) 0 18px 36px -18px; }
+  .price-card.selected::after { content: 'Selected'; position: absolute; top: 16px; right: 16px; background: var(--primary); color: #ffffff; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; }
   .price-card[aria-pressed="true"] .price { color: var(--primary); }
   .per { font-size: 16px; font-weight: 400; color: var(--body); }
   .price-card h3 { font-size: 20px; font-weight: 600; margin: 0; }
@@ -200,7 +201,7 @@
       <a href="#demo">Demo</a>
       <a href="#pricing">Pricing</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Book a demo</a>
+    <a class="btn btn-primary" href="mailto:vexarinllc@gmail.com?subject=LeadFlow%20AI%20Demo">Book a demo</a>
   </header>
 
   <main>
@@ -322,7 +323,7 @@
     <section class="contact-section" id="contact">
       <h2>Ready to see it on your business?</h2>
       <p>Book a demo and we’ll show you how a lead system could work for your services, your website, and your appointment flow.</p>
-      <a class="btn btn-primary" href="mailto:arees.manesia8@gmail.com?subject=AI%20Lead%20System%20Demo">Book a demo</a>
+      <a class="btn btn-primary" href="mailto:vexarinllc@gmail.com?subject=AI%20Lead%20System%20Demo">Book a demo</a>
     </section>
   </main>
 
