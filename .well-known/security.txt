@@ -1,0 +1,4 @@
+Contact: mailto:vexarinllc@gmail.com
+Policy: https://github.com/ar33s08/leadflow-ai/blob/main/SECURITY.md
+Preferred-Languages: en
+Canonical: https://ar33s08.github.io/leadflow-ai/.well-known/security.txt
