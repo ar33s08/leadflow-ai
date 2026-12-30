@@ -167,6 +167,7 @@
   .decision { margin-top: 24px; padding: 16px 18px; background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 0 8px 8px 0; color: var(--label); font-size: 15px; }
   .contact-section { max-width: 1120px; margin: 0 auto; padding: 64px 20px; }
   .contact-section p { color: var(--body); max-width: 62ch; }
+  .contact-section form { max-width: 520px; }
   footer {
     max-width: 1120px;
     margin: 0 auto;
@@ -201,7 +202,7 @@
       <a href="#demo">Demo</a>
       <a href="#pricing">Pricing</a>
     </nav>
-    <a class="btn btn-primary" href="mailto:vexarinllc@gmail.com?subject=LeadFlow%20AI%20Demo">Book a demo</a>
+    <a class="btn btn-primary" href="#contact">Book a demo</a>
   </header>
 
   <main>
@@ -267,12 +268,16 @@
           <input id="leadName" type="text" placeholder="Alex">
           <label for="leadPhone">Phone number</label>
           <input id="leadPhone" type="text" placeholder="(555) 000-0000">
-          <label for="leadService">Service needed</label>
+          <label for="leadService">Type of product or service you’re interested in</label>
           <select id="leadService">
-            <option>Plumbing</option>
+            <option>Medical</option>
+            <option>Business</option>
+            <option>Insurance</option>
             <option>HVAC</option>
+            <option>Utilities</option>
+            <option>Plumbing</option>
             <option>Electrical</option>
-            <option>Other home service</option>
+            <option>Other</option>
           </select>
           <div class="cta-row">
             <button class="btn btn-primary" onclick="runDemo()">Run lead demo</button>
@@ -322,8 +327,27 @@
 
     <section class="contact-section" id="contact">
       <h2>Ready to see it on your business?</h2>
-      <p>Book a demo and we’ll show you how a lead system could work for your services, your website, and your appointment flow.</p>
-      <a class="btn btn-primary" href="mailto:vexarinllc@gmail.com?subject=AI%20Lead%20System%20Demo">Book a demo</a>
+      <p>Tell us what you’re interested in so we can prepare the right demo.</p>
+      <form id="demoRequestForm" onsubmit="return requestDemo(event)">
+        <label for="requestName">Name</label>
+        <input id="requestName" type="text" required placeholder="Your name">
+        <label for="requestEmail">Email</label>
+        <input id="requestEmail" type="email" required placeholder="you@example.com">
+        <label for="requestProduct">Type of product or service you’re interested in</label>
+        <select id="requestProduct" required>
+          <option value="">Select an option</option>
+          <option>Medical</option>
+          <option>Business</option>
+          <option>Insurance</option>
+          <option>HVAC</option>
+          <option>Utilities</option>
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>Other</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Request a demo</button>
+      </form>
+      <p class="small">This opens your email app with the request ready to send to vexarinllc@gmail.com.</p>
     </section>
   </main>
 
@@ -348,6 +372,16 @@
     document.getElementById('planSummary').innerHTML =
       '<strong>Selected:</strong> ' + plan.name + ' — ' + plan.monthly + '/month + ' + plan.setup + ' setup. ' + plan.summary;
   }
+  function requestDemo(event) {
+    event.preventDefault();
+    const name = document.getElementById('requestName').value.trim();
+    const email = document.getElementById('requestEmail').value.trim();
+    const product = document.getElementById('requestProduct').value;
+    const subject = 'Demo request — ' + product;
+    const body = 'Name: ' + name + '\nEmail: ' + email + '\nProduct/service interest: ' + product + '\n\nI would like to request a demo.';
+    window.location.href = 'mailto:vexarinllc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return false;
+  }
   function escapeHtml(value) {
     return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   }
@@ -360,7 +394,7 @@
       '--------------------------------\n' +
       'Name: ' + name + '\n' +
       'Phone: ' + phone + '\n' +
-      'Service: ' + service + '\n' +
+      'Product/service interest: ' + service + '\n' +
       'Status: Lead qualified\n' +
       'Next step: Mock appointment requested\n\n' +
       'No real call, text, booking, or data save occurred.';
