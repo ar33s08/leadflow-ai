@@ -21,6 +21,7 @@
     --success: #15be53;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -279,6 +280,8 @@
             <option>Electrical</option>
             <option>Other</option>
           </select>
+          <label id="leadOtherLabel" for="leadOther" hidden>Please describe what you’re interested in</label>
+          <input id="leadOther" type="text" hidden placeholder="Please describe other">
           <div class="cta-row">
             <button class="btn btn-primary" onclick="runDemo()">Run lead demo</button>
             <button class="btn btn-secondary" onclick="resetDemo()">Reset</button>
@@ -345,6 +348,8 @@
           <option>Electrical</option>
           <option>Other</option>
         </select>
+        <label id="requestOtherLabel" for="requestOther" hidden>Please describe what you’re interested in</label>
+        <input id="requestOther" type="text" hidden placeholder="Please describe other">
         <button class="btn btn-primary" type="submit">Request a demo</button>
       </form>
       <p class="small">This opens your email app with the request ready to send to vexarinllc@gmail.com.</p>
@@ -353,7 +358,7 @@
 
   <footer>
     <span>LeadFlow AI · Complete business operating systems</span>
-    <span>MVP launch</span>
+    <span>Demo site</span>
   </footer>
 
 <script>
@@ -372,11 +377,25 @@
     document.getElementById('planSummary').innerHTML =
       '<strong>Selected:</strong> ' + plan.name + ' — ' + plan.monthly + '/month + ' + plan.setup + ' setup. ' + plan.summary;
   }
+  function toggleOther(selectId, otherId, labelId) {
+    const select = document.getElementById(selectId);
+    const other = document.getElementById(otherId);
+    const label = document.getElementById(labelId);
+    const show = select.value === 'Other';
+    other.hidden = !show;
+    label.hidden = !show;
+    other.required = show;
+    if (!show) other.value = '';
+  }
   function requestDemo(event) {
     event.preventDefault();
     const name = document.getElementById('requestName').value.trim();
     const email = document.getElementById('requestEmail').value.trim();
-    const product = document.getElementById('requestProduct').value;
+    let product = document.getElementById('requestProduct').value;
+    if (product === 'Other') {
+      const other = document.getElementById('requestOther').value.trim();
+      product = 'Other — ' + (other || 'Not specified');
+    }
     const subject = 'Demo request — ' + product;
     const body = 'Name: ' + name + '\nEmail: ' + email + '\nProduct/service interest: ' + product + '\n\nI would like to request a demo.';
     window.location.href = 'mailto:vexarinllc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -388,7 +407,11 @@
   function runDemo() {
     const name = document.getElementById('leadName').value.trim() || 'Alex';
     const phone = document.getElementById('leadPhone').value.trim() || '(555) 000-0000';
-    const service = document.getElementById('leadService').value;
+    let service = document.getElementById('leadService').value;
+    if (service === 'Other') {
+      const other = document.getElementById('leadOther').value.trim();
+      service = 'Other — ' + (other || 'Not specified');
+    }
     document.getElementById('demoOutput').textContent =
       'SYNTHETIC AI LEAD QUALIFICATION\n' +
       '--------------------------------\n' +
@@ -403,8 +426,14 @@
     document.getElementById('leadName').value = '';
     document.getElementById('leadPhone').value = '';
     document.getElementById('leadService').value = 'Plumbing';
+    document.getElementById('leadOther').value = '';
+    toggleOther('leadService', 'leadOther', 'leadOtherLabel');
     document.getElementById('demoOutput').textContent = 'Run the demo to see a synthetic AI qualification summary.';
   }
+  document.getElementById('requestProduct').addEventListener('change', () => toggleOther('requestProduct', 'requestOther', 'requestOtherLabel'));
+  document.getElementById('leadService').addEventListener('change', () => toggleOther('leadService', 'leadOther', 'leadOtherLabel'));
+  toggleOther('requestProduct', 'requestOther', 'requestOtherLabel');
+  toggleOther('leadService', 'leadOther', 'leadOtherLabel');
 </script>
 </body>
 </html>
