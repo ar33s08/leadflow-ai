@@ -291,7 +291,7 @@
       <div class="pricing-grid">
         <article class="price-card" data-plan="basic" role="button" tabindex="0" aria-pressed="false" aria-label="Select Website + Automation package" onclick="selectPlan(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan(this);}">
           <h3>Website + Automation</h3>
-          <span class="price">$650<span class="per">/mo</span></span>
+          <span class="price">$1,150<span class="per">/mo</span></span>
           <p>Website, forms, text follow-up, booking, and support. No full AI voice subscription.</p>
           <ul>
             <li>Up to 300 leads/month</li>
@@ -304,7 +304,7 @@
         </article>
         <article class="price-card selected" data-plan="ai" role="button" tabindex="0" aria-pressed="true" aria-label="Select Complete Business OS package" onclick="selectPlan(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan(this);}">
           <h3>Complete Business OS · Recommended</h3>
-          <span class="price">$850<span class="per">/mo</span></span>
+          <span class="price">$1,350<span class="per">/mo</span></span>
           <p>A complete operating system with CRM replacement, ad management, AI receptionist, lead qualification, follow-up, reviews, and ongoing optimization.</p>
           <ul>
             <li>Up to 1,000 leads/month</li>
@@ -316,7 +316,7 @@
           <p><strong>Setup:</strong> $4,000</p>
         </article>
       </div>
-      <p id="planSummary" class="decision" aria-live="polite"><strong>Selected:</strong> Complete Business OS — $850/month + $4,000 setup. Includes website, CRM replacement, ad management, AI reception, lead qualification, follow-up, reviews, and ongoing optimization.</p>
+      <p id="planSummary" class="decision" aria-live="polite"><strong>Selected:</strong> Complete Business OS — $1,350/month + $4,000 setup. Includes website, CRM replacement, ad management, AI reception, lead qualification, follow-up, reviews, and ongoing optimization.</p>
     </section>
 
     <section class="contact-section" id="contact">
@@ -333,8 +333,8 @@
 
 <script>
   const planDetails = {
-    basic: { name: 'Website + Automation', monthly: '$650', setup: '$2,500', summary: 'Includes website, lead capture, follow-up, booking, and ongoing support.' },
-    ai: { name: 'Complete Business OS', monthly: '$850', setup: '$4,000', summary: 'Includes CRM replacement, ad management, AI reception, lead qualification, follow-up, reviews, and ongoing optimization.' }
+    basic: { name: 'Website + Automation', monthly: '$1,150', setup: '$2,500', summary: 'Includes website, lead capture, follow-up, booking, and ongoing support.' },
+    ai: { name: 'Complete Business OS', monthly: '$1,350', setup: '$4,000', summary: 'Includes CRM replacement, ad management, AI reception, lead qualification, follow-up, reviews, and ongoing optimization.' }
   };
   function selectPlan(card) {
     document.querySelectorAll('.price-card').forEach(item => {
