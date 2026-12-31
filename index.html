@@ -172,18 +172,6 @@
     line-height: 1.6;
     min-height: 190px;
   }
-  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .price-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--border); border-radius: var(--radius); padding: 24px; }
-  .price-card.selected { border-color: var(--accent); border-top-color: var(--accent); }
-  .price-card.selected::after { content: 'Selected'; position: absolute; top: 16px; right: 16px; background: var(--accent); color: #ffffff; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; }
-  .price-card[aria-pressed="true"] .price { color: var(--accent); }
-  .per { font-size: 16px; font-weight: 400; color: var(--muted); }
-  .price-card h3 { font-size: 20px; font-weight: 600; margin: 0; }
-  .price { display: block; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 48px; font-weight: 700; letter-spacing: -.01em; margin: 16px 0; }
-  .price-card p { color: var(--muted); font-size: 15px; }
-  .price-card ul { list-style: none; padding: 0; margin: 16px 0 0; }
-  .price-card li { padding: 8px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
-  .decision { margin-top: 24px; padding: 16px 18px; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink); font-size: 15px; }
   .contact-section { max-width: 1120px; margin: 0 auto; padding: 80px 24px; }
   .contact-section p { color: var(--muted); max-width: 62ch; }
   .contact-section form { max-width: 520px; }
@@ -200,7 +188,7 @@
   @media (max-width: 800px) {
     .nav { flex-wrap: wrap; }
     .nav-links { order: 3; width: 100%; flex-wrap: wrap; }
-    .hero-inner, .demo-inner, .pricing-grid, .service-list { grid-template-columns: 1fr; }
+    .hero-inner, .demo-inner, .service-list { grid-template-columns: 1fr; }
     .hero-inner { padding: 56px 24px; }
     .flow-card { margin-left: 0; }
     .section, .demo-inner, .contact-section { padding: 56px 24px; }
@@ -223,9 +211,9 @@
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#services">Services</a>
       <a href="#demo">Demo</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Book a demo</a>
+    <a class="btn btn-primary" href="#contact">Send it</a>
   </header>
 
   <main id="main">
@@ -237,7 +225,7 @@
           <p class="lede">LeadFlow AI builds complete operating systems for local service businesses: CRM replacement, websites, AI reception, ad support, lead qualification, follow-up, reviews, and appointments.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#demo">Try the lead demo</a>
-            <a class="btn btn-secondary" href="#pricing">See pricing</a>
+            <a class="btn btn-secondary" href="#services">Explore services</a>
           </div>
           <p class="small">Built for plumbers, HVAC companies, electricians, and other blue-collar and local service businesses.</p>
         </div>
@@ -257,7 +245,7 @@
               <p>Name, phone, service, and location collected.</p>
             </div>
             <div class="flow-step">
-              <span class="step-label">Next step</span>
+              <span class="step-label">Illustrative next step</span>
               <p>Appointment requested and follow-up scheduled.</p>
             </div>
           </div>
@@ -273,7 +261,7 @@
       <div class="service-list">
         <div class="service-row"><h3>CRM replacement</h3><p>Replace disconnected CRM tools with one operating system.</p></div>
         <div class="service-row"><h3>Ad management</h3><p>Built-in ad support for Meta and local lead campaigns.</p></div>
-        <div class="service-row"><h3>AI receptionist</h3><p>Answer calls live, qualify callers, and route urgent cases.</p></div>
+        <div class="service-row"><h3>AI receptionist</h3><p>Designed to answer calls, qualify callers, and route urgent cases.</p></div>
         <div class="service-row"><h3>Website lead qualifier</h3><p>Answer questions, collect job details, and book through your site.</p></div>
         <div class="service-row"><h3>Missed-call text-back</h3><p>Instantly follow up when a call goes unanswered.</p></div>
         <div class="service-row"><h3>Review autopilot</h3><p>Request reviews after jobs and flag negative feedback.</p></div>
@@ -316,41 +304,6 @@
       </div>
     </section>
 
-    <section class="section" id="pricing">
-      <div class="section-heading">
-        <h2>Simple packages</h2>
-        <p>Choose the level of automation and lead volume that fits the business. Vendor usage is billed separately where applicable.</p>
-      </div>
-      <div class="pricing-grid">
-        <article class="price-card" data-plan="basic" role="button" tabindex="0" aria-pressed="false" aria-label="Select Website + Automation package" onclick="selectPlan(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan(this);}">
-          <h3>Website + Automation</h3>
-          <span class="price">$1,150<span class="per">/mo</span></span>
-          <p>Website, forms, text follow-up, booking, and support. No full AI voice subscription.</p>
-          <ul>
-            <li>Up to 300 leads/month</li>
-            <li>Custom website</li>
-            <li>Lead capture forms</li>
-            <li>Text and email follow-up</li>
-            <li>Ongoing support</li>
-          </ul>
-          <p><strong>Setup:</strong> $2,500</p>
-        </article>
-        <article class="price-card selected" data-plan="ai" role="button" tabindex="0" aria-pressed="true" aria-label="Select Complete Business OS package" onclick="selectPlan(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlan(this);}">
-          <h3>Complete Business OS · Recommended</h3>
-          <span class="price">$1,350<span class="per">/mo</span></span>
-          <p>A complete operating system with CRM replacement, ad management, AI receptionist, lead qualification, follow-up, reviews, and ongoing optimization.</p>
-          <ul>
-            <li>Up to 1,000 leads/month</li>
-            <li>Custom website</li>
-            <li>CRM replacement</li>
-            <li>Ad management and AI receptionist</li>
-            <li>Lead qualification, reviews, and ongoing support</li>
-          </ul>
-          <p><strong>Setup:</strong> $4,000</p>
-        </article>
-      </div>
-      <p id="planSummary" class="decision" aria-live="polite"><strong>Selected:</strong> Complete Business OS — $1,350/month + $4,000 setup. Includes website, CRM replacement, ad management, AI reception, lead qualification, follow-up, reviews, and ongoing optimization.</p>
-    </section>
 
     <section class="contact-section" id="contact">
       <h2>Ready to see it on your business?</h2>
@@ -374,7 +327,7 @@
         </select>
         <label id="requestOtherLabel" for="requestOther" hidden>Please describe what you’re interested in</label>
         <input id="requestOther" type="text" hidden placeholder="Please describe other">
-        <button class="btn btn-primary" type="submit">Request a demo</button>
+        <button class="btn btn-primary" type="submit">Send it</button>
       </form>
       <p class="small">This opens your email app with the request ready to send to vexarinllc@gmail.com.</p>
     </section>
@@ -388,21 +341,6 @@
   </footer>
 
 <script>
-  const planDetails = {
-    basic: { name: 'Website + Automation', monthly: '$1,150', setup: '$2,500', summary: 'Includes website, lead capture, follow-up, booking, and ongoing support.' },
-    ai: { name: 'Complete Business OS', monthly: '$1,350', setup: '$4,000', summary: 'Includes CRM replacement, ad management, AI reception, lead qualification, follow-up, reviews, and ongoing optimization.' }
-  };
-  function selectPlan(card) {
-    document.querySelectorAll('.price-card').forEach(item => {
-      item.classList.remove('selected');
-      item.setAttribute('aria-pressed', 'false');
-    });
-    card.classList.add('selected');
-    card.setAttribute('aria-pressed', 'true');
-    const plan = planDetails[card.dataset.plan];
-    document.getElementById('planSummary').innerHTML =
-      '<strong>Selected:</strong> ' + plan.name + ' — ' + plan.monthly + '/month + ' + plan.setup + ' setup. ' + plan.summary;
-  }
   function toggleOther(selectId, otherId, labelId) {
     const select = document.getElementById(selectId);
     const other = document.getElementById(otherId);
@@ -422,8 +360,8 @@
       const other = document.getElementById('requestOther').value.trim();
       product = 'Other — ' + (other || 'Not specified');
     }
-    const subject = 'Demo request — ' + product;
-    const body = 'Name: ' + name + '\nEmail: ' + email + '\nProduct/service interest: ' + product + '\n\nI would like to request a demo.';
+    const subject = 'Demo — ' + product;
+    const body = 'Name: ' + name + '\nEmail: ' + email + '\nProduct/service interest: ' + product + '\n\nPlease send it.';
     window.location.href = 'mailto:vexarinllc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     return false;
   }
